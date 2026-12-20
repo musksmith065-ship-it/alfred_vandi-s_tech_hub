@@ -1,0 +1,86 @@
+/* ==========================================================================
+   DESIGN TOKENS  (edit colours / fonts here; everything else reads these)
+   Two colour themes, switched with <html data-theme="midnight|daylight">:
+     NIGHT    : black + lime green + electric blue   (dark)
+     DAY      : white + logo blue + deep green       (light)
+   ========================================================================== */
+:root {
+  /* Typography */
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --fs-xs: .78rem;
+  --fs-sm: .9rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
+  --fs-xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem);
+  --fs-2xl: clamp(2rem, 1.3rem + 3vw, 3.4rem);
+  --fs-hero: clamp(2.5rem, 1.2rem + 6vw, 5.6rem);
+
+  /* Spacing, shape, motion */
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem; --space-9: 7rem;
+  --radius: 6px;
+  --radius-lg: 14px;
+  --container: 1200px;
+  --header-h: 64px;
+  --tabbar-h: 62px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur: .35s;
+
+  --heading-font: var(--font-display);
+  --heading-weight: 700;
+  --heading-tracking: -.025em;
+
+  /* "Replace me" marker colour (deliberately different from both themes) */
+  --marker: #ff2fb3;
+  --marker-ink: #ffffff;
+}
+
+/* ---------- NIGHT (default): black + lime green + electric blue, from the official logo ---------- */
+:root, html[data-theme="midnight"] {
+  --bg: #03060d;
+  --bg-2: #08101d;
+  --bg-3: #0e1b30;
+  --fg: #f2f8ff;
+  --fg-muted: #9db0c9;
+  --accent: #5cf20a;          /* logo lime green */
+  --accent-ink: #041200;      /* text on green */
+  --accent-2: #1e8bff;        /* logo electric blue */
+  --band: #0a3f9e;            /* call-to-action band */
+  --border: rgba(120, 190, 255, .16);
+  --border-strong: rgba(120, 190, 255, .36);
+  --grid-line: rgba(30, 139, 255, .06);
+  --st-live: #5cf20a; --st-dev: #ffb020; --st-proto: #22c4ff; --st-beta: #a78bfa; --st-concept: #9db0c9;
+  --error: #ff8a8a;
+  color-scheme: dark;
+}
+
+/* ---------- DAY: white + logo blue + deep green ---------- */
+html[data-theme="daylight"] {
+  --bg: #f5f9ff;
+  --bg-2: #e8f0fb;
+  --bg-3: #d8e5f6;
+  --fg: #04102a;
+  --fg-muted: #46587a;
+  --accent: #0a62f0;          /* logo blue, deeper for white backgrounds */
+  --accent-ink: #ffffff;
+  --accent-2: #168a00;        /* logo green, deepened for contrast on white */
+  --band: #0a3f9e;
+  --border: rgba(4, 16, 42, .16);
+  --border-strong: rgba(4, 16, 42, .45);
+  --grid-line: rgba(10, 98, 240, .06);
+  --st-live: #138000; --st-dev: #b45309; --st-proto: #0369a1; --st-beta: #6d28d9; --st-concept: #46587a;
+  --error: #b3261e;
+  color-scheme: light;
+}
+
+/* The Creative Corner uses an expressive serif for headings in either theme */
+body[data-page="creative"] { --heading-font: var(--font-serif); --heading-weight: 600; --heading-tracking: -.015em; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: .01s; }
+}
