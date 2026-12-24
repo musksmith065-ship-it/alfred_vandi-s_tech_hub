@@ -1,0 +1,39 @@
+{
+  "id": "/",
+  "name": "Alfred Vandi's Tech Hub",
+  "short_name": "Tech Hub",
+  "description": "Portfolio, services, AI assistant and wish maker by Alfred Vandi.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#03060d",
+  "theme_color": "#03060d",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Send a wish",
+      "url": "/#/wishes"
+    },
+    {
+      "name": "Contact",
+      "url": "/#/contact"
+    }
+  ]
+}
