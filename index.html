@@ -15,6 +15,11 @@
 <title>Alfred Vandi | Software Developer, Designer and Founder of Alfred Vandi's Tech Hub</title>
 <meta name="description" content="Technology that solves real problems. Alfred Vandi is a software developer and graphic designer in Sierra Leone, founder of Alfred Vandi's Tech Hub. Explore his systems and request a service.">
 <meta name="theme-color" content="#03060d">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tech Hub">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alfred Vandi's Tech Hub">
 <meta property="og:title" content="Alfred Vandi | Software Developer, Designer and Founder of Alfred Vandi's Tech Hub">
@@ -718,6 +723,13 @@ html.ai-open { overflow: hidden; }
 .acct__btn img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .acct__btn { overflow: hidden; padding: 0; }
 .auto-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.install-card { position: fixed; z-index: 90; left: .75rem; right: .75rem; bottom: 5.5rem; max-width: 420px; margin: 0 auto; display: flex; gap: .8rem; align-items: flex-start; padding: .9rem; background: var(--bg-2); color: var(--fg); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+.install-card img { border-radius: 10px; flex: none; }
+.install-card p { margin: .2rem 0 .6rem; font-size: var(--fs-sm); }
+.install-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+.install-card [hidden] { display: none; }
+.install-cta { text-align: center; padding-top: 2.5rem; padding-bottom: 2.5rem; }
+body:has(.install-card) .ai-fab, body:has(.install-card) .help-fab, body:has(.install-card) .contact-chip { display: none !important; }
 /* shared wishes, mobile layout */
 .wish-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .6rem; margin: .8rem 0; }
 .wish-actions .btn { justify-content: center; text-align: center; padding-left: .7rem; padding-right: .7rem; }
@@ -4296,6 +4308,59 @@ If you want to offset all timestamps of a track such that the first one is zero,
   document.addEventListener("keydown", finish, { once: true });
 })();
 
+</script>
+<script>
+/* ===== install.js : add the site to a phone's home screen ===== */
+(function () {
+  "use strict";
+  var H = window.HUB, KEY = "hub-install-later", offer = null, box = null;
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  function installed() { return window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches); }
+  if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () { /* the site still works */ }); });
+
+  function steps() {
+    if (/FBAN|FBAV|Instagram|Line\/|; wv\)/.test(ua)) return "Open this site in Chrome or Safari first, then install it from there.";
+    if (ios) return "Tap the Share button, then \u201cAdd to Home Screen\u201d, then \u201cAdd\u201d.";
+    return "Open your browser menu (\u22ee), then tap \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.";
+  }
+  function close(later) {
+    if (box) box.remove(); box = null;
+    if (later) try { localStorage.setItem(KEY, String(Date.now())); } catch (x) { /* ignore */ }
+  }
+  function show() {
+    if (box || installed()) return;
+    box = document.createElement("div"); box.className = "install-card"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Install the app");
+    box.innerHTML = '<img src="/icon-192.png" alt="" width="48" height="48"><div><strong>Get the Tech Hub app</strong><p></p><div class="install-row"><button type="button" class="btn btn--sm" data-yes>Install</button><button type="button" class="btn btn--ghost btn--sm" data-no>Not now</button></div></div>';
+    var p = box.querySelector("p"), yes = box.querySelector("[data-yes]");
+    p.textContent = offer ? "Add it to your home screen and open it with one tap." : steps();
+    yes.hidden = !offer;
+    yes.onclick = function () { var o = offer; offer = null; close(false); if (o) o.prompt(); };
+    box.querySelector("[data-no]").onclick = function () { close(true); };
+    document.body.appendChild(box);
+  }
+  function maybe() {
+    var last = 0; try { last = Number(localStorage.getItem(KEY)) || 0; } catch (x) { /* ignore */ }
+    if (Date.now() - last > 7 * 86400000 && !document.querySelector(".ai-panel.is-open, .modal.is-open, .auth.is-open")) show();
+  }
+  window.addEventListener("beforeinstallprompt", function (ev) { ev.preventDefault(); offer = ev; if (box) { close(false); show(); } else setTimeout(maybe, 7000); });
+  window.addEventListener("appinstalled", function () { offer = null; close(false); });
+  if (ios && !installed()) setTimeout(maybe, 9000);
+
+  /* A button on the Home page that is always there */
+  H.pages = H.pages || {};
+  var old = H.pages.home;
+  H.pages.home = function () { if (old) old.apply(this, arguments); cta(); };
+  function cta() {
+    var main = document.getElementById("main");
+    if (!main || installed() || main.querySelector(".install-cta")) return;
+    var s = document.createElement("section"); s.className = "container install-cta";
+    s.innerHTML = '<h2>Keep the Tech Hub on your phone</h2><p>Install it on your home screen and open it like any other app.</p><button type="button" class="btn">Install app</button>';
+    s.querySelector("button").onclick = function () { close(false); if (offer) { var o = offer; offer = null; o.prompt(); } else show(); };
+    main.appendChild(s);
+  }
+  /* the first page may already be showing when this script runs */
+  if (/^(#\/?)?$/.test(location.hash)) cta();
+})();
 </script>
 </body>
 </html>
