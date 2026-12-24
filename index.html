@@ -717,6 +717,7 @@ html.ai-open { overflow: hidden; }
 @keyframes rec { 50% { opacity: .55; } }
 .acct__btn img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .acct__btn { overflow: hidden; padding: 0; }
+.auto-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 /* shared wishes, mobile layout */
 .wish-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .6rem; margin: .8rem 0; }
 .wish-actions .btn { justify-content: center; text-align: center; padding-left: .7rem; padding-right: .7rem; }
@@ -2261,6 +2262,60 @@ H.socialTile=function(id,size){
 })();
 
 </script><script>
+/* ===== linkify.js : emails, phone numbers, web addresses and page names become tappable ===== */
+(function () {
+  "use strict";
+  var PAGES = { index: "Home", about: "About", projects: "Projects", services: "Services", request: "Request a Service", creative: "Creative", hub: "Tech Hub", contact: "Contact", help: "Help", terms: "Terms", privacy: "Privacy Policy", wishes: "Wishes", systems: "Alfred's Systems" };
+  var RE = new RegExp([
+    "([\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+)",                                   /* 1 email */
+    "((?:https?:\\/\\/|www\\.)[^\\s<>\"'`]+|(?:[a-z0-9-]+\\.)+(?:com|org|net|app|io|sl|me)\\b(?:\\/[^\\s<>\"'`]*)?)", /* 2 web */
+    "(\\+\\d[\\d ()-]{6,}\\d)",                                              /* 3 phone */
+    "\\b((?:" + Object.keys(PAGES).join("|") + ")\\.html(?:\\?[\\w=&-]+)?)"  /* 4 page */
+  ].join("|"), "gi");
+  var SKIP = "a,button,input,textarea,select,option,label,pre,code,canvas,svg,script,style,[contenteditable]";
+  function link(href, text) {
+    var a = document.createElement("a");
+    a.href = href; a.textContent = text; a.className = "auto-link";
+    if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    return a;
+  }
+  function one(node) {
+    var text = node.nodeValue, m, last = 0, frag = null;
+    RE.lastIndex = 0;
+    while ((m = RE.exec(text))) {
+      var found = m[0], href, label;
+      if (m[2]) found = found.replace(/[.,;:!?)\]}*]+$/, "");
+      label = found;
+      if (m[1]) href = "mailto:" + found;
+      else if (m[2]) href = /^https?:/i.test(found) ? found : "https://" + found;
+      else if (m[3]) href = /whats\s?app/i.test(text.slice(Math.max(0, m.index - 40), m.index) + node.parentNode.textContent.slice(0, 12)) ? "https://wa.me/" + found.replace(/\D/g, "") : "tel:" + found.replace(/[^\d+]/g, "");
+      else { href = found; label = PAGES[found.split(".")[0].toLowerCase()] + " page"; }
+      frag = frag || document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      frag.appendChild(link(href, label));
+      last = m.index + found.length;
+      RE.lastIndex = last;
+    }
+    if (!frag) return;
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function linkify(root) {
+    if (!root || root.nodeType !== 1 || root.closest(SKIP)) return;
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [], n;
+    while ((n = walk.nextNode())) if (n.parentNode && !n.parentNode.closest(SKIP)) list.push(n);
+    list.forEach(one);
+  }
+  window.HUB.linkify = linkify;
+  var main = document.getElementById("main");
+  if (main) {
+    var opts = { childList: true, subtree: true }, watch = new MutationObserver(run);
+    function run() { watch.disconnect(); linkify(main); watch.observe(main, opts); }
+    run();
+  }
+})();
+</script>
+<script>
 /* ===== assets/js/assistant.js ===== */
 /* ==========================================================================
    assistant.js : the "Ask AI" chat assistant.
@@ -2447,7 +2502,7 @@ H.socialTile=function(id,size){
 
   /* ---------- Rendering ---------- */
   function md(text) {
-    var h = e(text);
+    var h = e(text).replace(/`([^`\n]+)`/g, "$1");
     h = h.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     h = h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, label, url) {
       url = url.replace(/&amp;/g, "&");
@@ -2613,6 +2668,7 @@ H.socialTile=function(id,size){
       if (window.speechSynthesis) { var s = document.createElement("button"); s.type = "button"; s.className = "ai-say"; s.textContent = "Read aloud"; s.onclick = function () { readAloud(s, text.replace(/```[\s\S]*?```/g, " ")); }; d.appendChild(s); }
     }
     log.appendChild(d);
+    if (H.linkify) H.linkify(d);
     log.scrollTop = log.scrollHeight;
     return d;
   }
