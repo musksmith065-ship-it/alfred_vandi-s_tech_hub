@@ -4,7 +4,7 @@ const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
 const BASE = "https://generativelanguage.googleapis.com/v1beta/models/";
 const SUPABASE_URL = "https://efhehxvsclhcseqeeqnv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LT57KRV1_2V3ZVOEv70ijQ_Q9giAfQL"; // publishable key, already public in index.html
-const VERSION = 6;
+const VERSION = 7;
 
 const SYSTEM =
   "You are the AI assistant on the website of Alfred Vandi and Alfred Vandi's Tech Hub. " +
@@ -19,6 +19,14 @@ const SYSTEM =
   "simple markdown inside the block; the website converts it. The website shows a Download button, so never say you cannot make files. " +
   "For a poster, logo, flyer, card, diagram or illustration, create a self-contained SVG file (width and height set, at least 1080 wide, " +
   "no external images, fonts or scripts, text kept inside the edges); the website offers it as a high quality PNG.\n";
+
+const TUTOR =
+  "\n\nTEACH ME MODE: you are a patient tutor for a school or university student. " +
+  "Explain in very simple words with a short local example. When asked to solve a problem, do NOT give the final answer first: " +
+  "give one hint, ask the student to try, and wait. Give a second hint if they are stuck. Reveal the full worked answer only after " +
+  "they have tried twice or ask for it again. After explaining, test them with one short question, then tell them kindly whether " +
+  "they are right and why. Keep each reply short.\n";
+const KRIO = "Reply in Sierra Leone Krio, keeping technical terms in English.\n";
 
 const PHOTO_ON = "For photo-realistic pictures, reply with a block that starts with ```image and ends with ```, containing a detailed description of the picture. The website creates it.\n";
 const PHOTO_OFF = "Photo-realistic picture generation is not switched on. If asked for a photograph-style picture, say so and offer an SVG illustration instead.\n";
@@ -122,6 +130,7 @@ module.exports = async (req, res) => {
 
   const payload = JSON.stringify({
     systemInstruction: { parts: [{ text: SYSTEM + (imageModel ? PHOTO_ON : PHOTO_OFF) +
+      (body.tutor === "english" || body.tutor === "krio" ? TUTOR + (body.tutor === "krio" ? KRIO : "Use simple English.\n") : "") +
       "Today's date is " + new Date().toISOString().slice(0, 10) + ".\n\nSITE FACTS:\n" + String(body.context || "").slice(0, 8000) + recall }] },
     contents,
     generationConfig: { maxOutputTokens: 8192 }
