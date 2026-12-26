@@ -26,32 +26,39 @@ Innovate · Create · Solve · Impact
 
 The portfolio and brand platform of **Alfred Vandi**, a software developer, graphic designer, spoken word artist and motivational coach from Sierra Leone, and founder of **Alfred Vandi's Tech Hub**.
 
-It presents his work and services, lets visitors get in touch, and offers interactive tools: an AI assistant and a greeting-card and video maker.
+It presents his work and services, lets visitors get in touch, and offers free tools for creators, students and job seekers.
 
 ## ✨ Features
 
+### 🎬 Animated home portrait
+- Moving captions over the photo, spinning Tech Hub badge and glowing frame
+- Original afro-style beat generated in the browser with Web Audio (no audio files)
+
+### 🎨 Flyer Maker
+- 31 designs for music, football, match days, occasions and business
+- Add your own photo and words, then download or share
+
+### 🎓 Student tools
+- Exam Practice Centre: timed, original NPSE, BECE and WASSCE questions with explanations
+- AI Study Tutor: hints first, then a test, in simple English or Krio
+- Study Planner with countdown and calendar export
+- Limkokwing Sierra Leone individual and group cover pages as PDF
+- GPA and CGPA calculator, and CV Builder
+- Scholarship and internship board: owner-approved, no fees
+
 ### 🤖 AI assistant
-- Answers general questions and questions about the Tech Hub
-- Saves conversations, which users can reopen or delete
-- Accepts voice messages, pictures, PDFs and text files
-- Creates downloadable documents and graphics
-- Reads answers aloud on request
+- Saved conversations, voice messages, file and picture uploads
+- Downloadable documents and graphics, and read-aloud answers
 
-### 🎉 Wishes studio
-- Greeting cards and 30-second animated videos with music
-- Add your own photo or short video
-- Share by link to WhatsApp, Gmail, Facebook or Telegram
-- A banner that counts down to the next occasion
+### 🎉 Wishes and community
+- Greeting cards and 30-second animated wish videos with share links
+- Daily Spark quotes, Spoken Word Stage, Tech Challenge with certificates
+- Owner-approved Guest Wall and booking requests
 
-### 👤 Accounts and administration
-- Sign-up, sign-in, password reset and profile photos
-- Protected admin desk to publish projects, services and design work without editing code
-
-### 🎨 Experience
-- Mobile-first, responsive layout
-- Night and Day themes
-- Animated 3D cube introduction
-- Tappable email addresses, phone numbers and page names
+### 👤 Accounts and experience
+- Sign-up, password reset, profile photos and a protected admin desk
+- Installable on phone home screens
+- Mobile-first layout with Night and Day themes
 
 ## 🛠️ Services
 
@@ -79,11 +86,14 @@ It presents his work and services, lets visitors get in touch, and offers intera
 
 ```text
 .
-├── index.html       # The whole website: pages, styles and scripts
+├── index.html             # The whole website: pages, styles and scripts
 ├── api/
-│   ├── chat.js      # AI assistant (keeps the API key on the server)
-│   └── wish.js      # Link previews for shared wishes
-├── og-cover.jpg     # Social sharing image
+│   ├── chat.js            # AI assistant and tutor (keeps the API key on the server)
+│   └── wish.js            # Link previews for shared wishes
+├── manifest.webmanifest   # Home-screen installation
+├── sw.js                  # Service worker
+├── icon-192.png, icon-512.png, icon-maskable.png, apple-touch-icon.png
+├── og-cover.jpg           # Social sharing image
 ├── robots.txt
 └── sitemap.xml
 ```
@@ -91,7 +101,7 @@ It presents his work and services, lets visitors get in touch, and offers intera
 ## 🚀 Deployment
 
 1. **Fork or clone** the repository.
-2. **Create a Supabase project** and run the database setup scripts in its SQL Editor.
+2. **Create a Supabase project** and run these in its SQL Editor, in order: `setup.sql`, `upgrade.sql`, `features.sql`, `students.sql` (the Wishes table script `wishes.sql` also runs after `setup.sql`).
 3. **Replace** the Supabase URL and publishable key in `index.html`, `api/chat.js` and `api/wish.js` with your own.
 4. **Set your own Web3Forms access key** and contact details in `index.html`.
 5. **Import the repository into Vercel** and add the environment variables below.
@@ -109,6 +119,8 @@ To check the AI setup after deploying, open `/api/chat` on your site.
 - Only Supabase's **publishable** key appears in the browser; database rules control access.
 - Anyone with a shared wish link can view that wish.
 - AI messages, files and voice recordings are sent to Google for processing.
+- Student tool entries and flyer photos stay on the visitor's device.
+- Scholarship listings stay hidden until the owner approves them.
 
 ## 📬 Contact
 
