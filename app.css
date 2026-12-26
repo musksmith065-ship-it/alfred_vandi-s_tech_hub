@@ -883,3 +883,5 @@ body[data-page="wishes"] .contact-chip { display: none !important; }
 .ai-form .ai-mic { width: 40px; height: 40px; }
 .ai-form { gap: .4rem; }
 .ai-form input#ai-input { min-width: 0; flex: 1; }
+
+#ad-canvas, #ad-video { display: block; width: 100%; max-width: 360px; margin: 0 auto 1rem; aspect-ratio: 9 / 16; background: #01050e; border-radius: 14px; }

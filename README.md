@@ -35,7 +35,7 @@ It presents his work and services, lets visitors get in touch, and offers free t
 - Original afro-style beat generated in the browser with Web Audio (no audio files)
 
 ### 🎨 Flyer Maker
-- 31 designs for music, football, match days, occasions and business
+- 55 designs for music, football, match days, occasions and business
 - Add your own photo and words, then download or share
 
 ### 🎓 Student tools
@@ -147,3 +147,7 @@ To check the AI setup after deploying, open `/api/chat` on your site.
 *If you like this project, give it a ⭐*
 
 </div>
+
+## Ad Maker (owner only)
+
+Sign in as admin, open the Admin desk and tap **Open the Ad Maker**. Edit the scenes, add your own screenshots, photos or clips, then tap **Make video**.
