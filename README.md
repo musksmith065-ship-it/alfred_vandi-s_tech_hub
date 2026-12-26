@@ -39,7 +39,7 @@ It presents his work and services, lets visitors get in touch, and offers free t
 - Add your own photo and words, then download or share
 
 ### 🎓 Student tools
-- Exam Practice Centre: timed, original NPSE, BECE and WASSCE questions with explanations
+- Exam Practice Centre: timed NPSE, BECE and WASSCE questions with explanations; the owner can add more from the site
 - AI Study Tutor: hints first, then a test, in simple English or Krio
 - Study Planner with countdown and calendar export
 - Limkokwing Sierra Leone individual and group cover pages as PDF
@@ -86,24 +86,28 @@ It presents his work and services, lets visitors get in touch, and offers free t
 
 ```text
 .
-├── index.html             # The whole website: pages, styles and scripts
+├── index.html             # Page content
+├── app.css, app.js        # Design and behaviour
+├── pdf-fonts.js           # Downloaded only when a PDF tool is opened
+├── img-*.webp, font-*.woff2
+├── sw.js                  # Offline support and caching
+├── manifest.webmanifest, icons
 ├── api/
-│   ├── chat.js            # AI assistant and tutor (keeps the API key on the server)
+│   ├── chat.js            # AI assistant and tutor
 │   └── wish.js            # Link previews for shared wishes
-├── manifest.webmanifest   # Home-screen installation
-├── sw.js                  # Service worker
-├── icon-192.png, icon-512.png, icon-maskable.png, apple-touch-icon.png
-├── og-cover.jpg           # Social sharing image
+├── og-cover.jpg
 ├── robots.txt
 └── sitemap.xml
 ```
 
+`app.js`, `app.css` and `index.html` must always be uploaded together, in one commit.
+
 ## 🚀 Deployment
 
 1. **Fork or clone** the repository.
-2. **Create a Supabase project** and run these in its SQL Editor, in order: `setup.sql`, `upgrade.sql`, `features.sql`, `students.sql` (the Wishes table script `wishes.sql` also runs after `setup.sql`).
-3. **Replace** the Supabase URL and publishable key in `index.html`, `api/chat.js` and `api/wish.js` with your own.
-4. **Set your own Web3Forms access key** and contact details in `index.html`.
+2. **Create a Supabase project** and run these in its SQL Editor, in order: `setup.sql`, `upgrade.sql`, `features.sql`, `students.sql`, `questions.sql` (the Wishes table script `wishes.sql` also runs after `setup.sql`).
+3. **Replace** the Supabase URL and publishable key in `app.js`, `api/chat.js` and `api/wish.js` with your own.
+4. **Set your own Web3Forms access key** and contact details in `app.js`.
 5. **Import the repository into Vercel** and add the environment variables below.
 
 | Variable | Required | Purpose |
